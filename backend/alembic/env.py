@@ -6,6 +6,7 @@ from alembic import context
 from app.core.audit import AuditLog  # noqa: F401
 from app.core.config import get_settings
 from app.core.db import Base
+from app.modules.admin_config import models as admin_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:
