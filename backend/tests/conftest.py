@@ -12,6 +12,9 @@ class _DummySession:
     def execute(self, *_args, **_kwargs):
         return None
 
+    def commit(self):
+        return None
+
     def close(self):
         return None
 

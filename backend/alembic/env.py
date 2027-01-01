@@ -6,6 +6,13 @@ from alembic import context
 from app.core.audit import AuditLog  # noqa: F401
 from app.core.config import get_settings
 from app.core.db import Base
+from app.modules.admin_config import models as admin_models  # noqa: F401
+from app.modules.clinical import models as clinical_models  # noqa: F401
+from app.modules.lab import models as lab_models  # noqa: F401
+from app.modules.patients import models as patient_models  # noqa: F401
+from app.modules.pharmacy import models as pharmacy_models  # noqa: F401
+from app.modules.scheduling_queue import models as scheduling_models  # noqa: F401
+from app.modules.triage import models as triage_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:

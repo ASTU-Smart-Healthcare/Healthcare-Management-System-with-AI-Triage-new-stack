@@ -11,8 +11,7 @@ import app.modules as modules_pkg
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.exceptions import register_exception_handlers
-from app.core.permissions import require_permission
-from app.core.security import AuthenticatedUser, create_local_dev_token
+from app.core.security import AuthenticatedUser, create_local_dev_token, get_current_user
 
 
 class DevTokenRequest(BaseModel):
@@ -56,10 +55,12 @@ def create_app() -> FastAPI:
 
     @app.get(f"{settings.api_v1_prefix}/auth/me", tags=["system"])
     def read_me(
-        user: AuthenticatedUser = Depends(require_permission("system:read")),
+        user: AuthenticatedUser = Depends(get_current_user),
     ) -> dict[str, object]:
         return {
             "user_id": user.user_id,
+            "email": user.email,
+            "full_name": user.full_name,
             "roles": user.roles,
             "permissions": sorted(user.permissions),
         }
