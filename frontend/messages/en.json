@@ -4,7 +4,6 @@
     "syntheticBanner": "SYNTHETIC DATA ONLY — ACADEMIC CAPSTONE PROTOTYPE",
     "loading": "Loading..."
   },
-
   "patients": {
     "title": "Patient registration",
     "firstName": "First name",
@@ -48,8 +47,8 @@
     "thu": "Thursday",
     "fri": "Friday",
     "sat": "Saturday",
-    "sun": "Sunday",
-    
+    "sun": "Sunday"
+  },
   "triage": {
     "title": "Guided AI-Assisted Triage",
     "subtitle": "Answer structured clinical questions to determine urgency and recommended department. Red-flag safety rules run first before any AI suggestion.",
@@ -144,6 +143,5 @@
     "visitSaveError": "Failed to save consultation notes.",
     "visitAwaitingLab": "Visit marked as Awaiting Lab.",
     "visitClosedSuccess": "Visit closed and patient queue entry marked Done."
-
   }
 }
