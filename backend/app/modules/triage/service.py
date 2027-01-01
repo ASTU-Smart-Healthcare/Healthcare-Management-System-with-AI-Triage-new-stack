@@ -1,9 +1,10 @@
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
 from fastapi import status
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.audit import write_audit_log
@@ -399,8 +400,7 @@ def update_red_flag_rule(
         updates.pop("description_i18n")
     for field, value in updates.items():
         if (
-            field
-            in ("condition_json", "severity", "target_urgency", "priority", "is_active")
+            field in ("condition_json", "severity", "target_urgency", "priority", "is_active")
             and value is None
         ):
             raise AppError(
@@ -531,6 +531,45 @@ def get_session(db: Session, session_id: UUID) -> TriageSession:
             status_code=status.HTTP_404_NOT_FOUND,
         )
     return session
+
+
+def list_evaluated_urgencies_batch(
+    db: Session,
+    *,
+    patient_ids: Sequence[UUID] = (),
+    session_ids: Sequence[UUID] = (),
+) -> list[tuple[UUID, UUID, UUID | None, str]]:
+    """Batch read-only lookup of (session_id, patient_id, appointment_id, urgency_level).
+
+    Excludes soft-deleted or unevaluated sessions and avoids loading answers, vitals, or overrides.
+    """
+    if not patient_ids and not session_ids:
+        return []
+    filters = []
+    if patient_ids:
+        filters.append(TriageSession.patient_id.in_(list(set(patient_ids))))
+    if session_ids:
+        filters.append(TriageSession.id.in_(list(set(session_ids))))
+
+    stmt = (
+        select(
+            TriageSession.id,
+            TriageSession.patient_id,
+            TriageSession.appointment_id,
+            TriageSession.urgency_level,
+        )
+        .where(
+            TriageSession.deleted_at.is_(None),
+            TriageSession.urgency_level.is_not(None),
+            or_(*filters),
+        )
+        .order_by(TriageSession.created_at.desc())
+    )
+    return [
+        (row.id, row.patient_id, row.appointment_id, row.urgency_level)
+        for row in db.execute(stmt).all()
+        if row.urgency_level is not None
+    ]
 
 
 def apply_deterministic_evaluation(
