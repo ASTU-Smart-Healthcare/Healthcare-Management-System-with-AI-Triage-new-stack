@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.core.audit import write_audit_log
 from app.core.exceptions import AppError
 from app.core.security import AuthenticatedUser
+from app.modules.admin_config.models import Department
 from app.modules.clinical import service as clinical_service
 from app.modules.clinical.models import Visit
 from app.modules.patients.models import Patient, mrn_sequence
@@ -128,21 +129,26 @@ def search(db: Session, q: str | None, limit: int, offset: int) -> tuple[int, li
     return total, list(db.scalars(query))
 
 
-def _to_visit_out(visit: Visit) -> PatientVisitOut:
+def _to_visit_out(db: Session, visit: Visit) -> PatientVisitOut:
+    dept_out = None
+    if visit.department_id is not None:
+        dept = db.get(Department, visit.department_id)
+        if dept is not None:
+            dept_out = PortalDepartmentOut.model_validate(dept)
     return PatientVisitOut(
         id=visit.id,
-        visit_date=visit.visit_date,
+        visit_date=visit.started_at,
         status=visit.status,
-        doctor=PortalDoctorOut(user_id=visit.doctor_user_id, name=visit.doctor_name),
-        department=PortalDepartmentOut.model_validate(visit.department),
+        doctor=PortalDoctorOut(user_id=visit.doctor_user_id, name=None),
+        department=dept_out,
         chief_complaint=visit.chief_complaint,
-        clinical_notes=visit.clinical_notes,
+        clinical_notes=visit.assessment_note or visit.plan_note,
         diagnoses=[
             PortalDiagnosisOut(
                 id=diag.id,
                 icd10_code=diag.icd10_code,
-                description=diag.icd10.description,
-                is_primary=diag.is_primary,
+                description=diag.icd10_title,
+                is_primary=diag.diagnosis_type == "primary",
                 notes=diag.notes,
             )
             for diag in visit.diagnoses
@@ -196,7 +202,7 @@ def list_own_visits(
         limit=limit,
         offset=offset,
     )
-    return total, [_to_visit_out(visit) for visit in visits]
+    return total, [_to_visit_out(db, visit) for visit in visits]
 
 
 def read_own_visit(
@@ -207,4 +213,4 @@ def read_own_visit(
     patient = _get_own_patient(db, actor)
     visit = clinical_service.get_patient_visit(db, patient.id, visit_id)
     _audit(db, actor, "READ", str(visit.id), resource_type="visit")
-    return _to_visit_out(visit)
+    return _to_visit_out(db, visit)

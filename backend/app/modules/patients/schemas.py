@@ -134,7 +134,7 @@ class PatientVisitOut(BaseModel):
     visit_date: datetime
     status: str
     doctor: PortalDoctorOut
-    department: PortalDepartmentOut
+    department: PortalDepartmentOut | None = None
     chief_complaint: str | None = None
     clinical_notes: str | None = None
     diagnoses: list[PortalDiagnosisOut]
