@@ -81,12 +81,15 @@ const BADGE_SIZE = {
 };
 
 const BADGE_TONE = {
-  primary: "bg-brand-tint text-brand-primary border-brand-primary/20",
+  primary: "bg-brand-tint text-brand-primary border-brand-primary/15",
   navy: "bg-brand-navy text-white border-brand-navy",
   glass: "bg-white/15 text-white border-white/25 backdrop-blur-md",
-  success: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  warning: "bg-amber-50 text-amber-700 border-amber-200",
-  danger: "bg-rose-50 text-rose-700 border-rose-200",
+  success:
+    "bg-[var(--status-success-bg)] text-[var(--status-success)] border-[var(--status-success-border)]",
+  warning:
+    "bg-[var(--status-warning-bg)] text-[var(--status-warning)] border-[var(--status-warning-border)]",
+  danger:
+    "bg-[var(--status-danger-bg)] text-[var(--status-danger)] border-[var(--status-danger-border)]",
   neutral: "bg-surface-mist text-text-muted border-surface-slate",
 };
 

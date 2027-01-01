@@ -16,23 +16,23 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-brand-primary text-white shadow-[var(--shadow-button)] hover:bg-brand-primary-hover active:bg-brand-cobalt focus-visible:ring-brand-primary/40",
+    "bg-brand-primary text-white shadow-[var(--shadow-button)] hover:bg-brand-primary-hover active:bg-brand-cobalt focus-visible:ring-brand-primary/35",
   secondary:
-    "bg-brand-tint text-brand-primary border border-brand-primary/20 hover:bg-brand-primary/12 active:bg-brand-primary/18 focus-visible:ring-brand-primary/30",
-  navy: "bg-brand-navy text-white hover:bg-brand-navy-soft active:bg-brand-navy focus-visible:ring-brand-navy/40",
+    "bg-brand-tint text-brand-primary border border-transparent hover:bg-brand-tint-hover active:bg-brand-primary/18 focus-visible:ring-brand-primary/25",
+  navy: "bg-brand-navy text-white hover:bg-brand-navy-soft active:bg-brand-navy focus-visible:ring-brand-navy/35",
   outline:
-    "bg-surface-card text-text-primary border border-surface-slate hover:bg-surface-canvas hover:border-brand-primary/40 active:bg-surface-mist focus-visible:ring-brand-primary/25",
+    "bg-surface-card text-text-primary border border-surface-slate hover:bg-surface-canvas hover:border-brand-primary/35 active:bg-surface-mist focus-visible:ring-brand-primary/25",
   ghost:
     "bg-transparent text-text-body hover:bg-surface-mist hover:text-text-primary active:bg-surface-slate/60 focus-visible:ring-brand-primary/25",
   danger:
-    "bg-rose-600 text-white hover:bg-rose-700 active:bg-rose-800 focus-visible:ring-rose-500/40",
+    "bg-[var(--status-danger)] text-white hover:opacity-90 active:opacity-85 focus-visible:ring-[var(--status-danger)]/35",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-xs gap-1.5 rounded-lg",
-  md: "h-10 px-4 text-sm gap-2 rounded-xl",
-  lg: "h-11 px-5 text-sm gap-2.5 rounded-xl",
-  icon: "h-10 w-10 rounded-xl p-0",
+  sm: "h-8.5 px-3.5 text-xs gap-1.5 rounded-xl",
+  md: "h-10 px-4.5 text-sm gap-2 rounded-xl",
+  lg: "h-11 px-5.5 text-sm gap-2.5 rounded-xl",
+  icon: "h-9.5 w-9.5 rounded-xl p-0",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(

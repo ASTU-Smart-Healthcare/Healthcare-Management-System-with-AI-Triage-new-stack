@@ -21,20 +21,23 @@ export type AlertTone = "info" | "success" | "warning" | "danger";
 
 const ALERT_STYLES: Record<AlertTone, { wrapper: string; icon: ReactNode }> = {
   info: {
-    wrapper: "bg-brand-tint border-brand-primary/25 text-brand-navy",
-    icon: <Info className="h-4 w-4 text-brand-primary" />,
+    wrapper: "bg-[var(--status-info-bg)] border-[var(--status-info-border)] text-text-primary",
+    icon: <Info className="h-4 w-4 text-[var(--status-info)]" />,
   },
   success: {
-    wrapper: "bg-emerald-50 border-emerald-200 text-emerald-900",
-    icon: <CheckCircle2 className="h-4 w-4 text-emerald-600" />,
+    wrapper:
+      "bg-[var(--status-success-bg)] border-[var(--status-success-border)] text-[var(--status-success)]",
+    icon: <CheckCircle2 className="h-4 w-4 text-[var(--status-success)]" />,
   },
   warning: {
-    wrapper: "bg-amber-50 border-amber-200 text-amber-900",
-    icon: <AlertTriangle className="h-4 w-4 text-amber-600" />,
+    wrapper:
+      "bg-[var(--status-warning-bg)] border-[var(--status-warning-border)] text-[var(--status-warning)]",
+    icon: <AlertTriangle className="h-4 w-4 text-[var(--status-warning)]" />,
   },
   danger: {
-    wrapper: "bg-rose-50 border-rose-200 text-rose-900",
-    icon: <AlertCircle className="h-4 w-4 text-rose-600" />,
+    wrapper:
+      "bg-[var(--status-danger-bg)] border-[var(--status-danger-border)] text-[var(--status-danger)]",
+    icon: <AlertCircle className="h-4 w-4 text-[var(--status-danger)]" />,
   },
 };
 

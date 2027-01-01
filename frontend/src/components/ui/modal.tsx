@@ -199,7 +199,7 @@ export function ConfirmDialog({
           className={cn(
             "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border",
             isDestructive
-              ? "border-rose-200 bg-rose-50 text-rose-600"
+              ? "border-[var(--status-danger-border)] bg-[var(--status-danger-bg)] text-[var(--status-danger)]"
               : "border-brand-primary/20 bg-brand-tint text-brand-primary",
           )}
           aria-hidden="true"

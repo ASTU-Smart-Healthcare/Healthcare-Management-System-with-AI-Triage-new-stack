@@ -1,7 +1,54 @@
 {
   "common": {
     "appName": "የጤና አስተዳደር ስርዓት ከ AI ትሪያጅ ጋር",
+    "shortName": "ስማርት ጤና AI",
     "syntheticBanner": "ሰው ሰራሽ መረጃ ብቻ — የዩኒቨርሲቲ ፕሮጀክት",
     "loading": "በመጫን ላይ..."
+  },
+  "lang": {
+    "label": "ቋንቋ",
+    "en": "English",
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo"
+  },
+  "nav": {
+    "overview": "አጠቃላይ እይታ",
+    "patientCare": "የታካሚ እንክብካቤ",
+    "administration": "አስተዳደር",
+    "dashboard": "ዳሽቦርድ",
+    "register": "ታካሚ ምዝገባ",
+    "triage": "AI ትሪያጅ",
+    "vitals": "የነርስ ቫይታልስ",
+    "consultation": "የዶክተር ምርመራ",
+    "departments": "ክፍሎች",
+    "roles": "ሚናዎች እና ፈቃዶች",
+    "schedules": "የዶክተር መርሐግብር",
+    "signIn": "ግባ",
+    "signOut": "ውጣ",
+    "signedOut": "የእንግዳ እይታ",
+    "openMenu": "ማውጫ ክፈት",
+    "closeMenu": "ማውጫ ዝጋ"
+  },
+  "login": {
+    "badge": "የአካዳሚክ ፕሮቶታይፕ",
+    "title": "ወደ ስራ ቦታዎ ይግቡ",
+    "subtitle": "ትሪያጅ፣ ክሊኒካዊ ሂደቶች እና የክሊኒክ አስተዳደርን በሚና ላይ በተመሰረተ ፈቃድ ይድረሱ።",
+    "userIdLabel": "ኢሜይል ወይም የተጠቃሚ መለያ",
+    "userIdPlaceholder": "ምሳሌ dev-admin-1",
+    "displayNameLabel": "የሚታይ ስም (አማራጭ)",
+    "displayNamePlaceholder": "ምሳሌ ዶ/ር ራሄል",
+    "roleLabel": "የስራ ሚና",
+    "passwordLabel": "የይለፍ ቃል",
+    "passwordHint": "በአካባቢያዊ ሞድ /api/v1/dev/token በመጠቀም JWT ይሰጣል።",
+    "submit": "ግባ",
+    "submitting": "በመግባት ላይ...",
+    "errorRequired": "እባክዎ የተጠቃሚ መለያ ወይም ኢሜይል ያስገቡ።",
+    "signedInToast": "እንደ {name} ገብተዋል",
+    "heroTitle": "በ AI የታገዘ ትሪያጅ እና ክሊኒካዊ ስራዎች",
+    "heroSubtitle": "ለሪሴፕሽን፣ ነርሶች፣ ዶክተሮች እና አስተዳዳሪዎች የተዋሃደ የስራ ቦታ።",
+    "heroPoint1": "ከ AI ጥቆማ በፊት አደገኛ ምልክቶችን የሚፈትሹ ደንቦች",
+    "heroPoint2": "በሚና እና ፈቃድ ላይ የተመሰረተ የመዳረሻ ቁጥጥር",
+    "heroPoint3": "እንግሊዝኛ፣ አማርኛ እና አፋን ኦሮሞ ቋንቋዎች",
+    "backToDashboard": "ሳይገቡ ወደ ዳሽቦርድ ይቀጥሉ"
   }
 }

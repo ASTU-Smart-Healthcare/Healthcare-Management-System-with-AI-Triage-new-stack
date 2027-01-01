@@ -2,45 +2,48 @@
 @import "tailwindcss";
 
 :root {
-  /* Reference Palette */
-  --brand-cobalt: #1d5ed6;
-  --brand-primary: #276ef1;
-  --brand-primary-hover: #1e5ed8;
-  --brand-navy: #19296d;
-  --brand-navy-soft: #263985;
-  --brand-sky: #60a5fa;
-  --brand-tint: #eff5ff;
+  /* Airy Indigo-Blue Healthcare Palette */
+  --brand-cobalt: #3c50d1;
+  --brand-primary: #4f63e7;
+  --brand-primary-hover: #4255d8;
+  --brand-violet: #6e5be8;
+  --brand-navy: #1d2542;
+  --brand-navy-soft: #2c375e;
+  --brand-sky: #8ea0fa;
+  --brand-tint: #eef0fd;
+  --brand-tint-hover: #e3e7fb;
 
-  /* Neutrals from reference strip */
-  --surface-slate: #d5dae5;
-  --surface-mist: #ebedf2;
-  --surface-canvas: #f5f6f9;
+  /* Clean Surfaces & Hairline Neutrals */
+  --surface-slate: #e2e6f1;
+  --surface-mist: #f1f3fa;
+  --surface-canvas: #f5f7fc;
   --surface-card: #ffffff;
 
-  /* Text tokens */
-  --text-primary: #19296d;
-  --text-body: #2d3a5c;
-  --text-muted: #5c6884;
-  --text-subtle: #828ca6;
+  /* Text Hierarchy */
+  --text-primary: #1d2542;
+  --text-body: #3d4665;
+  --text-muted: #687391;
+  --text-subtle: #929cb6;
 
-  /* Semantic tokens */
+  /* Semantic Status Tokens */
   --status-success: #047857;
   --status-success-bg: #ecfdf5;
-  --status-success-border: #a7f3d0;
+  --status-success-border: #b7ebd4;
   --status-warning: #b45309;
   --status-warning-bg: #fffbeb;
-  --status-warning-border: #fde68a;
+  --status-warning-border: #f9dfa0;
   --status-danger: #be123c;
   --status-danger-bg: #fff1f2;
-  --status-danger-border: #fecdd3;
-  --status-info: #1d5ed6;
-  --status-info-bg: #eff5ff;
-  --status-info-border: #bfdbfe;
+  --status-danger-border: #fbc9d1;
+  --status-info: #3c50d1;
+  --status-info-bg: #eef0fd;
+  --status-info-border: #cfd7fa;
 
-  /* Shadows & Radii */
-  --shadow-card: 0 1px 2px rgba(25, 41, 109, 0.04), 0 4px 16px rgba(25, 41, 109, 0.05);
-  --shadow-modal: 0 20px 50px rgba(25, 41, 109, 0.2), 0 4px 12px rgba(25, 41, 109, 0.08);
-  --shadow-button: 0 1px 2px rgba(29, 94, 214, 0.2), 0 4px 12px rgba(39, 110, 241, 0.18);
+  /* Ambient Soft Shadows */
+  --shadow-card: 0 1px 2px rgba(29, 37, 66, 0.03), 0 6px 24px rgba(60, 80, 209, 0.05);
+  --shadow-modal: 0 24px 60px rgba(29, 37, 66, 0.16), 0 6px 18px rgba(29, 37, 66, 0.06);
+  --shadow-button: 0 2px 6px rgba(79, 99, 231, 0.22), 0 6px 16px rgba(79, 99, 231, 0.18);
+  --shadow-hero: 0 10px 28px rgba(79, 99, 231, 0.26);
 }
 
 @theme inline {
@@ -51,10 +54,12 @@
   --color-brand-cobalt: var(--brand-cobalt);
   --color-brand-primary: var(--brand-primary);
   --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-violet: var(--brand-violet);
   --color-brand-navy: var(--brand-navy);
   --color-brand-navy-soft: var(--brand-navy-soft);
   --color-brand-sky: var(--brand-sky);
   --color-brand-tint: var(--brand-tint);
+  --color-brand-tint-hover: var(--brand-tint-hover);
 
   --color-surface-slate: var(--surface-slate);
   --color-surface-mist: var(--surface-mist);
@@ -74,23 +79,20 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Signature Aa gradient from the design reference */
 .text-brand-gradient {
-  background: linear-gradient(135deg, #1d5ed6 0%, #276ef1 52%, #b6d4fe 100%);
+  background: linear-gradient(135deg, #4255d8 0%, #4f63e7 50%, #7d62eb 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .bg-brand-gradient {
-  background: linear-gradient(135deg, #1d5ed6 0%, #276ef1 55%, #4f8ff7 100%);
+  background: linear-gradient(135deg, #4768e9 0%, #585ee8 52%, #7656e8 100%);
 }
 
-/* Rich blue layered backdrop inspired by the menu icon strip */
 .bg-menu-backdrop {
   background:
-    radial-gradient(circle at 18% 25%, rgba(96, 165, 250, 0.72), transparent 48%),
-    radial-gradient(circle at 78% 78%, rgba(56, 189, 248, 0.55), transparent 50%),
-    radial-gradient(circle at 50% 10%, rgba(25, 41, 109, 0.48), transparent 60%),
-    linear-gradient(125deg, #1d5ed6 0%, #276ef1 48%, #0284c7 100%);
+    radial-gradient(circle at 18% 22%, rgba(142, 160, 250, 0.55), transparent 46%),
+    radial-gradient(circle at 82% 80%, rgba(139, 92, 246, 0.52), transparent 50%),
+    linear-gradient(135deg, #3c50d1 0%, #4f63e7 52%, #6e5be8 100%);
 }

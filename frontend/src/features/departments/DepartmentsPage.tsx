@@ -14,17 +14,17 @@ import {
   StatCard,
   StatusBadge,
   Tabs,
-  useAccess,
   useToast,
   type DataTableColumn,
 } from "@/components/ui";
+import { useAuth } from "@/features/auth/AuthContext";
 import { createDepartment, fetchDepartments, type Department, type DepartmentsSource } from "./api";
 
 const CODE_PATTERN = /^[A-Z0-9_]{2,16}$/;
 
 export function DepartmentsPage() {
   const { toast } = useToast();
-  const { isAuthenticated } = useAccess();
+  const { isAuthenticated, accessToken } = useAuth();
 
   const [departments, setDepartments] = useState<Department[]>([]);
   const [source, setSource] = useState<DepartmentsSource>("api");
@@ -40,15 +40,15 @@ export function DepartmentsPage() {
 
   const loadDepartments = useCallback(async () => {
     setIsLoading(true);
-    const result = await fetchDepartments();
+    const result = await fetchDepartments(accessToken ?? undefined);
     setDepartments(result.items);
     setSource(result.source);
     setIsLoading(false);
-  }, []);
+  }, [accessToken]);
 
   useEffect(() => {
     let active = true;
-    fetchDepartments().then((result) => {
+    fetchDepartments(accessToken ?? undefined).then((result) => {
       if (!active) return;
       setDepartments(result.items);
       setSource(result.source);
@@ -57,7 +57,7 @@ export function DepartmentsPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [accessToken]);
 
   const filteredDepartments = useMemo(() => {
     if (statusFilter === "active") return departments.filter((d) => d.is_active);
@@ -120,7 +120,10 @@ export function DepartmentsPage() {
 
     setFormError(null);
     setIsSubmitting(true);
-    const result = await createDepartment({ code: normalizedCode, name: trimmedName });
+    const result = await createDepartment(
+      { code: normalizedCode, name: trimmedName },
+      accessToken ?? undefined,
+    );
     setDepartments((prev) => [...prev, result.item].sort((a, b) => a.name.localeCompare(b.name)));
     setIsSubmitting(false);
     handleCloseModal();
@@ -132,19 +135,11 @@ export function DepartmentsPage() {
   };
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="inline-flex items-center rounded-full border border-brand-primary/20 bg-brand-tint px-3 py-1 text-xs font-medium text-brand-primary">
-            Admin Configuration
-          </span>
-          <h1 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-text-primary">
-            Departments
-          </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-text-muted">
-            Manage clinic departments used by triage routing, doctor schedules, and visits.
-          </p>
-        </div>
+    <main className="mx-auto flex max-w-6xl flex-col gap-6 pt-2">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <p className="max-w-2xl text-sm text-text-muted">
+          Manage clinic departments used by triage routing, doctor schedules, and visits.
+        </p>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <Button

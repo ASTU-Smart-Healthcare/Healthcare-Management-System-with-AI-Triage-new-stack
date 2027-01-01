@@ -1,7 +1,54 @@
 {
   "common": {
     "appName": "Sirna Bulchiinsa Fayyaa AI Triage waliin",
+    "shortName": "SmartHealth AI",
     "syntheticBanner": "DAATAA FAKKEENYAA QOFA — PIROOJEKTII YUUNIVARSITII",
     "loading": "Fe'amaa jira..."
+  },
+  "lang": {
+    "label": "Afaan",
+    "en": "English",
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo"
+  },
+  "nav": {
+    "overview": "Ibsa Waliigalaa",
+    "patientCare": "Kunuunsa Dhukkubsataa",
+    "administration": "Bulchiinsa",
+    "dashboard": "Daashboordii",
+    "register": "Galmee Dhukkubsataa",
+    "triage": "AI Triage",
+    "vitals": "Vaayitaalsii Narsii",
+    "consultation": "Qorannoo Doktoraa",
+    "departments": "Kutaalee",
+    "roles": "Gahee fi Hayyama",
+    "schedules": "Sagantaa Doktoraa",
+    "signIn": "Seeni",
+    "signOut": "Ba'i",
+    "signedOut": "Ilaalcha keessummaa",
+    "openMenu": "Baafata bani",
+    "closeMenu": "Baafata cufi"
+  },
+  "login": {
+    "badge": "Pirootoottaayippii Barnootaa",
+    "title": "Gara bakka hojii keessanitti seenaa",
+    "subtitle": "Triage, adeemsa yaalaa fi qindoomina kilinikaa hayyama gahee irratti hundaa'een fayyadamaa.",
+    "userIdLabel": "Imeelii ykn Eenyummaa Fayyadamaa",
+    "userIdPlaceholder": "fkn. dev-admin-1",
+    "displayNameLabel": "Maqaa mul'atu (filannoo)",
+    "displayNamePlaceholder": "fkn. Dr. Rahel",
+    "roleLabel": "Gahee hojii",
+    "passwordLabel": "Jecha darbii",
+    "passwordHint": "Haala local dev keessatti JWT karaa /api/v1/dev/token kennama.",
+    "submit": "Seeni",
+    "submitting": "Seenaa jira...",
+    "errorRequired": "Maaloo eenyummaa fayyadamaa ykn imeelii galchaa.",
+    "signedInToast": "Akka {name} tti seentaniittu",
+    "heroTitle": "Triage AI tiin Gargaaramuufi Hojii Yaalaa",
+    "heroSubtitle": "Bakka hojii tokko keessatti simannaa, narsii, doktoraa fi bulchiinsa kilinikaatiif.",
+    "heroPoint1": "Seera mallattoo balaa dursa yaada AI tiin dura",
+    "heroPoint2": "To'annoo seenaa gahee fi hayyama irratti hundaa'e",
+    "heroPoint3": "Deeggarsa afaan Ingilizii, Amaariffaa fi Afaan Oromoo",
+    "backToDashboard": "Osooma hin seenin gara daashboordiitti itti fufi"
   }
 }

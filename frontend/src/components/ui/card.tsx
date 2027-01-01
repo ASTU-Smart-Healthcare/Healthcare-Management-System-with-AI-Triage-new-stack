@@ -6,7 +6,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        "rounded-2xl border border-surface-slate/80 bg-surface-card shadow-[var(--shadow-card)]",
+        "rounded-2xl border border-surface-slate/70 bg-surface-card shadow-[var(--shadow-card)]",
         className,
       )}
       {...props}
@@ -63,14 +63,17 @@ export interface StatCardProps {
 const STAT_ICON_TONES = {
   primary: "bg-brand-tint text-brand-primary border-brand-primary/15",
   navy: "bg-brand-navy/8 text-brand-navy border-brand-navy/15",
-  success: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
-  warning: "bg-amber-50 text-amber-700 border-amber-200/80",
-  danger: "bg-rose-50 text-rose-700 border-rose-200/80",
+  success:
+    "bg-[var(--status-success-bg)] text-[var(--status-success)] border-[var(--status-success-border)]",
+  warning:
+    "bg-[var(--status-warning-bg)] text-[var(--status-warning)] border-[var(--status-warning-border)]",
+  danger:
+    "bg-[var(--status-danger-bg)] text-[var(--status-danger)] border-[var(--status-danger-border)]",
 };
 
 const TREND_CLASSES = {
-  up: "text-emerald-700 bg-emerald-50",
-  down: "text-rose-700 bg-rose-50",
+  up: "bg-[var(--status-success-bg)] text-[var(--status-success)]",
+  down: "bg-[var(--status-danger-bg)] text-[var(--status-danger)]",
   neutral: "text-text-muted bg-surface-mist",
 };
 

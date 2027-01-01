@@ -37,7 +37,7 @@ export function FormField({
         <label htmlFor={htmlFor} className="text-sm font-medium text-text-primary leading-snug">
           {label}
           {required && (
-            <span className="ml-0.5 text-rose-600" aria-hidden="true">
+            <span className="ml-0.5 text-[var(--status-danger)]" aria-hidden="true">
               *
             </span>
           )}
@@ -45,7 +45,7 @@ export function FormField({
       )}
       {children}
       {error ? (
-        <p role="alert" className="text-xs font-medium text-rose-600">
+        <p role="alert" className="text-xs font-medium text-[var(--status-danger)]">
           {error}
         </p>
       ) : (
@@ -67,7 +67,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, hasError, leftIcon, rightElement, type = "text", ...props }, ref) => {
     const borderClass = hasError
-      ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
+      ? "border-[var(--status-danger)] focus:border-[var(--status-danger)] focus:ring-[var(--status-danger)]/20"
       : "border-surface-slate hover:border-brand-primary/40";
 
     if (leftIcon || rightElement) {
@@ -123,7 +123,7 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, hasError, rows = 3, ...props }, ref) => {
     const borderClass = hasError
-      ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
+      ? "border-[var(--status-danger)] focus:border-[var(--status-danger)] focus:ring-[var(--status-danger)]/20"
       : "border-surface-slate hover:border-brand-primary/40";
 
     return (
@@ -155,7 +155,7 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
   ({ className, hasError, options, placeholder, children, ...props }, ref) => {
     const borderClass = hasError
-      ? "border-rose-400 focus:border-rose-500 focus:ring-rose-500/20"
+      ? "border-[var(--status-danger)] focus:border-[var(--status-danger)] focus:ring-[var(--status-danger)]/20"
       : "border-surface-slate hover:border-brand-primary/40";
 
     return (

@@ -54,24 +54,28 @@ export type KnownStatus = keyof typeof STATUS_PRESETS;
 
 const TONE_CLASSES: Record<StatusTone, { wrapper: string; dot: string }> = {
   primary: {
-    wrapper: "bg-brand-tint text-brand-primary border-brand-primary/25",
+    wrapper: "bg-brand-tint text-brand-primary border-brand-primary/15",
     dot: "bg-brand-primary",
   },
   info: {
-    wrapper: "bg-[#eff5ff] text-[#1d5ed6] border-[#bfdbfe]",
-    dot: "bg-[#276ef1]",
+    wrapper:
+      "bg-[var(--status-info-bg)] text-[var(--status-info)] border-[var(--status-info-border)]",
+    dot: "bg-[var(--status-info)]",
   },
   success: {
-    wrapper: "bg-emerald-50 text-emerald-800 border-emerald-200",
-    dot: "bg-emerald-500",
+    wrapper:
+      "bg-[var(--status-success-bg)] text-[var(--status-success)] border-[var(--status-success-border)]",
+    dot: "bg-[var(--status-success)]",
   },
   warning: {
-    wrapper: "bg-amber-50 text-amber-800 border-amber-200",
-    dot: "bg-amber-500",
+    wrapper:
+      "bg-[var(--status-warning-bg)] text-[var(--status-warning)] border-[var(--status-warning-border)]",
+    dot: "bg-[var(--status-warning)]",
   },
   danger: {
-    wrapper: "bg-rose-50 text-rose-800 border-rose-200",
-    dot: "bg-rose-500",
+    wrapper:
+      "bg-[var(--status-danger-bg)] text-[var(--status-danger)] border-[var(--status-danger-border)]",
+    dot: "bg-[var(--status-danger)]",
   },
   neutral: {
     wrapper: "bg-surface-mist text-text-muted border-surface-slate",
