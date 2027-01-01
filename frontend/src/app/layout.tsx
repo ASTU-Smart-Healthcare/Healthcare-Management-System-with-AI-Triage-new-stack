@@ -18,7 +18,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
   return (
     <html lang={locale}>
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+      <body className="min-h-screen bg-surface-canvas font-sans text-text-body antialiased">
         <div className="bg-amber-100 px-4 py-1.5 text-center text-xs font-semibold text-amber-900 border-b border-amber-200">
           {t("syntheticBanner")}
         </div>
