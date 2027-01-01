@@ -1,11 +1,12 @@
 import { cookies } from "next/headers";
+import type { AbstractIntlMessages } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 
 export const locales = ["en", "am", "om"] as const;
 export type Locale = (typeof locales)[number];
 export const LOCALE_COOKIE_NAME = "NEXT_LOCALE";
 
-type MessageTree = Record<string, unknown>;
+type MessageTree = AbstractIntlMessages;
 
 function mergeMessages(base: MessageTree, override: MessageTree): MessageTree {
   const result: MessageTree = { ...base };
