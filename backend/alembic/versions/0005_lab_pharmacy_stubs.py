@@ -45,7 +45,7 @@ def upgrade() -> None:
         sa.Column(
             "visit_id",
             sa.Uuid(),
-            sa.ForeignKey("visits.id", ondelete="CASCADE"),
+            sa.ForeignKey("clinical_visits.id", ondelete="CASCADE"),
             nullable=False,
         ),
         sa.Column(

@@ -41,7 +41,7 @@ API = "/api/v1"
 def db():
     try:
         connection = engine.connect()
-        connection.execute(text("SELECT 1 FROM visits LIMIT 1"))
+        connection.execute(text("SELECT 1 FROM clinical_visits LIMIT 1"))
         connection.rollback()
     except Exception:
         pytest.skip("No migrated PostgreSQL available")
@@ -139,35 +139,45 @@ def _seed_portal_data(db: Session):
     )
     db.add_all([a1_upcoming, a1_checked_in, a1_previous, a2_other])
 
-    icd = ICD10Code(code="J06.9", description="Acute upper respiratory infection, unspecified")
-    db.merge(icd)
+    icd = ICD10Code(
+        code="J06.9",
+        title="Acute upper respiratory infection, unspecified",
+        description="Acute upper respiratory infection, unspecified",
+    )
+    db.add(icd)
     db.flush()
 
     v1 = Visit(
         patient_id=p1.id,
         appointment_id=a1_previous.id,
         doctor_user_id="doc-2",
-        doctor_name="Dr. Dawit",
         department_id=dept.id,
-        visit_date=now - timedelta(days=5),
+        started_at=now - timedelta(days=5),
         status=VisitStatus.CLOSED.value,
         chief_complaint="Sore throat and cough",
-        clinical_notes="Mild pharyngeal erythema, lungs clear.",
+        assessment_note="Mild pharyngeal erythema, lungs clear.",
     )
     v2_other = Visit(
         patient_id=p2.id,
         doctor_user_id="doc-1",
-        doctor_name="Dr. Hana",
         department_id=dept.id,
-        visit_date=now - timedelta(days=2),
+        started_at=now - timedelta(days=2),
         status=VisitStatus.CLOSED.value,
         chief_complaint="Headache",
-        clinical_notes="Private note for patient 2.",
+        assessment_note="Private note for patient 2.",
     )
     db.add_all([v1, v2_other])
     db.flush()
 
-    diag = VisitDiagnosis(visit_id=v1.id, icd10_code="J06.9", is_primary=True)
+    diag = VisitDiagnosis(
+        visit_id=v1.id,
+        icd10_code_id=icd.id,
+        icd10_code=icd.code,
+        icd10_title=icd.title,
+        diagnosis_type="primary",
+        recorded_by_user_id="doc-2",
+        recorded_at=now - timedelta(days=5),
+    )
     rx = Prescription(
         visit_id=v1.id,
         patient_id=p1.id,

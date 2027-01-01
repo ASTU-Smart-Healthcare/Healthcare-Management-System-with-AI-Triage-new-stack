@@ -12,6 +12,7 @@ from app.modules.lab import models as lab_models  # noqa: F401
 from app.modules.patients import models as patient_models  # noqa: F401
 from app.modules.pharmacy import models as pharmacy_models  # noqa: F401
 from app.modules.scheduling_queue import models as scheduling_models  # noqa: F401
+from app.modules.triage import models as triage_models  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:

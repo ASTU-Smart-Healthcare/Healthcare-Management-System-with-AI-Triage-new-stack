@@ -1,4 +1,4 @@
-.PHONY: up down test lint format migrate generate-api
+.PHONY: up down test lint format migrate seed generate-api
 
 up:
 	docker compose -f infra/docker-compose.yml up -d
@@ -8,6 +8,9 @@ down:
 
 migrate:
 	cd backend && alembic upgrade head
+
+seed:
+	cd backend && python -m app.seed
 
 test:
 	cd backend && pytest

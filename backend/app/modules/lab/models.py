@@ -29,7 +29,7 @@ class LabOrder(UUIDPrimaryKeyMixin, TimestampMixin, SoftDeleteMixin, Base):
     __tablename__ = "lab_orders"
 
     visit_id: Mapped[UUID] = mapped_column(
-        ForeignKey("visits.id", ondelete="CASCADE"),
+        ForeignKey("clinical_visits.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )

@@ -18,7 +18,7 @@ from app.core.db import engine, get_db
 from app.core.security import create_local_dev_token
 from app.main import create_app
 from app.modules.admin_config.models import Department
-from app.modules.clinical.models import Visit, VisitStatus
+from app.modules.clinical.models import Visit
 from app.modules.lab.models import LabTest
 from app.modules.patients.models import Patient
 from app.modules.pharmacy.models import Drug
@@ -79,19 +79,17 @@ def _seed(db: Session):
     open_visit = Visit(
         patient_id=patient.id,
         doctor_user_id="doc-1",
-        doctor_name="Dr. Hana",
         department_id=dept.id,
-        visit_date=datetime.now(UTC),
-        status=VisitStatus.IN_CONSULTATION.value,
+        started_at=datetime.now(UTC),
+        status="in_progress",
         chief_complaint="Fever and cough",
     )
     closed_visit = Visit(
         patient_id=patient.id,
         doctor_user_id="doc-1",
-        doctor_name="Dr. Hana",
         department_id=dept.id,
-        visit_date=datetime.now(UTC),
-        status=VisitStatus.CLOSED.value,
+        started_at=datetime.now(UTC),
+        status="closed",
         chief_complaint="Follow-up",
     )
     test_cbc = LabTest(
