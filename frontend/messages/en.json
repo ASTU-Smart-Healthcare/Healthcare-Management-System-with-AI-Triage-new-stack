@@ -4,6 +4,7 @@
     "syntheticBanner": "SYNTHETIC DATA ONLY — ACADEMIC CAPSTONE PROTOTYPE",
     "loading": "Loading..."
   },
+
   "patients": {
     "title": "Patient registration",
     "firstName": "First name",
