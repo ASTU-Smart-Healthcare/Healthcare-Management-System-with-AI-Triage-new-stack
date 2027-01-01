@@ -7,15 +7,19 @@
     "schedule.read": "View doctor schedules and holidays",
     "schedule.manage": "Manage departments, schedules and holidays",
     "patient.read": "View patient records",
-    "patient.write": "Register and update patients"
+    "patient.write": "Register and update patients",
+    "lab_order.read": "View laboratory orders",
+    "lab_order.write": "Create laboratory orders",
+    "prescription.read": "View prescriptions",
+    "prescription.write": "Create prescriptions"
   },
   "roles": {
-    "administrator": ["system:read", "role.read", "role.manage", "department.read", "schedule.read", "schedule.manage", "patient.read", "patient.write"],
+    "administrator": ["system:read", "role.read", "role.manage", "department.read", "schedule.read", "schedule.manage", "patient.read", "patient.write", "lab_order.read", "lab_order.write", "prescription.read", "prescription.write"],
     "receptionist": ["system:read", "department.read", "schedule.read", "patient.read", "patient.write"],
     "nurse": ["system:read", "department.read", "schedule.read", "patient.read"],
-    "doctor": ["system:read", "department.read", "schedule.read", "patient.read"],
-    "lab_technician": ["system:read", "patient.read"],
-    "pharmacist": ["system:read", "patient.read"],
+    "doctor": ["system:read", "department.read", "schedule.read", "patient.read", "lab_order.read", "lab_order.write", "prescription.read", "prescription.write"],
+    "lab_technician": ["system:read", "patient.read", "lab_order.read"],
+    "pharmacist": ["system:read", "patient.read", "prescription.read"],
     "patient": ["system:read", "department.read", "schedule.read"]
   }
 }
