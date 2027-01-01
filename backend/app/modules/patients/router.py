@@ -1,3 +1,4 @@
+from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
@@ -43,6 +44,45 @@ def my_record(db: Session = Depends(get_db), actor: AuthenticatedUser = Depends(
     patient = service.read_own(db, actor)
     db.commit()
     return patient
+
+
+@router.get("/me/appointments", response_model=schemas.PatientAppointmentPage)
+def my_appointments(
+    scope: Literal["all", "upcoming", "previous"] = Query(default="all"),
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    db: Session = Depends(get_db),
+    actor: AuthenticatedUser = Depends(get_current_user),
+):
+    """Retrieve appointments belonging to the currently authenticated patient."""
+    total, items = service.list_own_appointments(
+        db, actor, scope=scope, limit=limit, offset=offset
+    )
+    return {"total": total, "items": items}
+
+
+@router.get("/me/visits", response_model=schemas.PatientVisitPage)
+def my_visits(
+    limit: int = Query(default=20, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    db: Session = Depends(get_db),
+    actor: AuthenticatedUser = Depends(get_current_user),
+):
+    """Retrieve visit history belonging to the currently authenticated patient."""
+    total, items = service.list_own_visits(db, actor, limit=limit, offset=offset)
+    return {"total": total, "items": items}
+
+
+@router.get("/me/visits/{visit_id}", response_model=schemas.PatientVisitOut)
+def my_visit_detail(
+    visit_id: UUID,
+    db: Session = Depends(get_db),
+    actor: AuthenticatedUser = Depends(get_current_user),
+):
+    """Retrieve a single visit summary belonging to the currently authenticated patient."""
+    visit = service.read_own_visit(db, actor, visit_id)
+    db.commit()
+    return visit
 
 
 @router.get("", response_model=schemas.PatientPage)

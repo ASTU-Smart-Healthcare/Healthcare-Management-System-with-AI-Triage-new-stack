@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -73,3 +73,74 @@ class PatientSummary(BaseModel):
 class PatientPage(BaseModel):
     total: int
     items: list[PatientSummary]
+
+
+class PortalDepartmentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: UUID
+    code: str
+    name: str
+
+
+class PortalDoctorOut(BaseModel):
+    user_id: str
+    name: str | None = None
+
+
+class PatientAppointmentOut(BaseModel):
+    id: UUID
+    scheduled_at: datetime
+    slot_minutes: int
+    status: str
+    source: str
+    doctor: PortalDoctorOut
+    department: PortalDepartmentOut
+
+
+class PatientAppointmentPage(BaseModel):
+    total: int
+    items: list[PatientAppointmentOut]
+
+
+class PortalDiagnosisOut(BaseModel):
+    id: UUID
+    icd10_code: str
+    description: str
+    is_primary: bool
+    notes: str | None = None
+
+
+class PortalPrescriptionItemOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: UUID
+    drug_name: str
+    dose: str
+    frequency: str
+    duration: str
+    instructions: str | None = None
+
+
+class PortalPrescriptionOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: UUID
+    status: str
+    notes: str | None = None
+    created_at: datetime
+    items: list[PortalPrescriptionItemOut]
+
+
+class PatientVisitOut(BaseModel):
+    id: UUID
+    visit_date: datetime
+    status: str
+    doctor: PortalDoctorOut
+    department: PortalDepartmentOut
+    chief_complaint: str | None = None
+    clinical_notes: str | None = None
+    diagnoses: list[PortalDiagnosisOut]
+    prescriptions: list[PortalPrescriptionOut]
+
+
+class PatientVisitPage(BaseModel):
+    total: int
+    items: list[PatientVisitOut]
