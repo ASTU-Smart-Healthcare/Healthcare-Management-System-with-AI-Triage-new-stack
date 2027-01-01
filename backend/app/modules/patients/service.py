@@ -9,6 +9,11 @@ from sqlalchemy.orm import Session
 from app.core.audit import write_audit_log
 from app.core.exceptions import AppError
 from app.core.security import AuthenticatedUser
+from app.modules.patients.models import Patient, mrn_sequence
+from app.modules.patients.schemas import PatientCreate, PatientUpdate
+
+
+def _audit(db: Session, actor: AuthenticatedUser, action: str, patient: Patient, fields=None):
 from app.modules.clinical import service as clinical_service
 from app.modules.clinical.models import Visit
 from app.modules.patients.models import Patient, mrn_sequence
@@ -39,6 +44,8 @@ def _audit(
         actor_id=actor.user_id,
         actor_role=(",".join(actor.roles) or "unknown")[:64],
         action=action,
+        resource_type="patient",
+        resource_id=str(patient.id),
         resource_type=resource_type,
         resource_id=resource_id,
         # Field names only, so the log does not copy medical details.
@@ -68,6 +75,7 @@ def register(
     patient = Patient(**data.model_dump(), mrn=next_mrn(db), user_id=user_id)
     db.add(patient)
     db.flush()
+    _audit(db, actor, "CREATE", patient)
     _audit(db, actor, "CREATE", str(patient.id))
     return patient
 
@@ -79,6 +87,9 @@ def get(db: Session, patient_id: UUID) -> Patient:
     return patient
 
 
+def read(db: Session, patient_id: UUID, actor: AuthenticatedUser) -> Patient:
+    patient = get(db, patient_id)
+    _audit(db, actor, "READ", patient)
 def _get_own_patient(db: Session, actor: AuthenticatedUser) -> Patient:
     patient = db.scalar(
         select(Patient).where(Patient.user_id == actor.user_id, Patient.deleted_at.is_(None))
@@ -95,6 +106,12 @@ def read(db: Session, patient_id: UUID, actor: AuthenticatedUser) -> Patient:
 
 
 def read_own(db: Session, actor: AuthenticatedUser) -> Patient:
+    patient = db.scalar(
+        select(Patient).where(Patient.user_id == actor.user_id, Patient.deleted_at.is_(None))
+    )
+    if patient is None:
+        raise AppError("NOT_FOUND", "You have no patient record yet.", 404)
+    _audit(db, actor, "READ", patient)
     patient = _get_own_patient(db, actor)
     _audit(db, actor, "READ", str(patient.id))
     return patient
@@ -106,6 +123,7 @@ def update(db: Session, patient_id: UUID, data: PatientUpdate, actor) -> Patient
     for key, value in changes.items():
         setattr(patient, key, value)
     db.flush()
+    _audit(db, actor, "UPDATE", patient, changes.keys())
     _audit(db, actor, "UPDATE", str(patient.id), fields=changes.keys())
     return patient
 
