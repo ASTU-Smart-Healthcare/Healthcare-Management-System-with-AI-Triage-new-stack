@@ -5,8 +5,11 @@ import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import PyJWKClient
+from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload
 
 from app.core.config import get_settings
+from app.core.db import get_db
 
 ALLOWED_SUPABASE_ALGORITHMS = ["RS256", "ES256"]
 
@@ -17,6 +20,7 @@ bearer_scheme = HTTPBearer(auto_error=False)
 class AuthenticatedUser:
     user_id: str
     email: str | None = None
+    full_name: str | None = None
     roles: list[str] = field(default_factory=list)
     permissions: set[str] = field(default_factory=set)
 
@@ -78,8 +82,42 @@ def _decode_token(token: str) -> dict:
     )
 
 
+def _load_db_user(db: Session, auth_user_id: str) -> AuthenticatedUser | None:
+    if not isinstance(db, Session):
+        return None
+
+    from app.modules.admin_config.models import Role, UserRole
+
+    user_roles = list(
+        db.scalars(
+            select(UserRole)
+            .options(selectinload(UserRole.role).selectinload(Role.permissions))
+            .where(UserRole.user_id == auth_user_id)
+        )
+    )
+    if not user_roles:
+        return None
+
+    roles: list[str] = []
+    permissions: set[str] = set()
+    for user_role in user_roles:
+        role = user_role.role
+        if role is None:
+            continue
+        roles.append(role.name)
+        for perm in role.permissions:
+            permissions.add(perm.key)
+
+    return AuthenticatedUser(
+        user_id=auth_user_id,
+        roles=roles,
+        permissions=permissions,
+    )
+
+
 def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
 ) -> AuthenticatedUser:
     if credentials is None:
         raise HTTPException(
@@ -94,9 +132,21 @@ def get_current_user(
             detail="Invalid or expired token.",
         ) from exc
 
-    return AuthenticatedUser(
-        user_id=str(claims.get("sub", "")),
-        email=claims.get("email"),
-        roles=list(claims.get("roles", [])),
-        permissions=set(claims.get("permissions", [])),
+    sub = str(claims.get("sub", ""))
+    db_user = _load_db_user(db, sub)
+    if db_user is not None:
+        return db_user
+
+    settings = get_settings()
+    if settings.env == "local" and settings.auth_mode == "local_dev":
+        return AuthenticatedUser(
+            user_id=sub,
+            email=claims.get("email"),
+            roles=list(claims.get("roles", [])),
+            permissions=set(claims.get("permissions", [])),
+        )
+
+    raise HTTPException(
+        status_code=status.HTTP_403_FORBIDDEN,
+        detail="User account is not provisioned or inactive.",
     )
