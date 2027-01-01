@@ -1,8 +1,55 @@
 {
   "common": {
     "appName": "Healthcare Management System with AI Triage",
+    "shortName": "SmartHealth AI",
     "syntheticBanner": "SYNTHETIC DATA ONLY — ACADEMIC CAPSTONE PROTOTYPE",
     "loading": "Loading..."
+  },
+  "lang": {
+    "label": "Language",
+    "en": "English",
+    "am": "አማርኛ",
+    "om": "Afaan Oromoo"
+  },
+  "nav": {
+    "overview": "Overview",
+    "patientCare": "Patient Care",
+    "administration": "Administration",
+    "dashboard": "Dashboard",
+    "register": "Register Patient",
+    "triage": "AI Triage",
+    "vitals": "Nurse Vitals",
+    "consultation": "Doctor Consultation",
+    "departments": "Departments",
+    "roles": "Roles & Permissions",
+    "schedules": "Doctor Schedules",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "signedOut": "Guest preview",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "login": {
+    "badge": "Local Academic Prototype",
+    "title": "Sign in to your workspace",
+    "subtitle": "Access triage, clinical workflows, and clinic configuration with role-based permissions.",
+    "userIdLabel": "Email or User ID",
+    "userIdPlaceholder": "e.g. dev-admin-1 or doctor@clinic.test",
+    "displayNameLabel": "Display name (optional)",
+    "displayNamePlaceholder": "e.g. Dr. Rahel",
+    "roleLabel": "Workspace role",
+    "passwordLabel": "Password",
+    "passwordHint": "Local dev mode issues a signed JWT via /api/v1/dev/token (Supabase auth hooks in later).",
+    "submit": "Sign In",
+    "submitting": "Signing in...",
+    "errorRequired": "Please enter a user ID or email.",
+    "signedInToast": "Signed in as {name}",
+    "heroTitle": "AI-Assisted Triage & Clinical Operations",
+    "heroSubtitle": "Unified modular workspace for reception, nursing, doctors, and clinic administrators.",
+    "heroPoint1": "Rule-first red-flag triage safety before AI suggestions",
+    "heroPoint2": "Role- and permission-aware views across every module",
+    "heroPoint3": "Multilingual UI ready for English, Amharic, and Afaan Oromo",
+    "backToDashboard": "Continue to dashboard without signing in"
   },
 
   "patients": {

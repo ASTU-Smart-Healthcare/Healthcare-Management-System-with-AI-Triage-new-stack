@@ -1,1 +1,98 @@
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap");
 @import "tailwindcss";
+
+:root {
+  /* Airy Indigo-Blue Healthcare Palette */
+  --brand-cobalt: #3c50d1;
+  --brand-primary: #4f63e7;
+  --brand-primary-hover: #4255d8;
+  --brand-violet: #6e5be8;
+  --brand-navy: #1d2542;
+  --brand-navy-soft: #2c375e;
+  --brand-sky: #8ea0fa;
+  --brand-tint: #eef0fd;
+  --brand-tint-hover: #e3e7fb;
+
+  /* Clean Surfaces & Hairline Neutrals */
+  --surface-slate: #e2e6f1;
+  --surface-mist: #f1f3fa;
+  --surface-canvas: #f5f7fc;
+  --surface-card: #ffffff;
+
+  /* Text Hierarchy */
+  --text-primary: #1d2542;
+  --text-body: #3d4665;
+  --text-muted: #687391;
+  --text-subtle: #929cb6;
+
+  /* Semantic Status Tokens */
+  --status-success: #047857;
+  --status-success-bg: #ecfdf5;
+  --status-success-border: #b7ebd4;
+  --status-warning: #b45309;
+  --status-warning-bg: #fffbeb;
+  --status-warning-border: #f9dfa0;
+  --status-danger: #be123c;
+  --status-danger-bg: #fff1f2;
+  --status-danger-border: #fbc9d1;
+  --status-info: #3c50d1;
+  --status-info-bg: #eef0fd;
+  --status-info-border: #cfd7fa;
+
+  /* Ambient Soft Shadows */
+  --shadow-card: 0 1px 2px rgba(29, 37, 66, 0.03), 0 6px 24px rgba(60, 80, 209, 0.05);
+  --shadow-modal: 0 24px 60px rgba(29, 37, 66, 0.16), 0 6px 18px rgba(29, 37, 66, 0.06);
+  --shadow-button: 0 2px 6px rgba(79, 99, 231, 0.22), 0 6px 16px rgba(79, 99, 231, 0.18);
+  --shadow-hero: 0 10px 28px rgba(79, 99, 231, 0.26);
+}
+
+@theme inline {
+  --font-sans:
+    "General Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+
+  --color-brand-cobalt: var(--brand-cobalt);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-soft: var(--brand-navy-soft);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-tint-hover: var(--brand-tint-hover);
+
+  --color-surface-slate: var(--surface-slate);
+  --color-surface-mist: var(--surface-mist);
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-card: var(--surface-card);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-body: var(--text-body);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+}
+
+html,
+body {
+  background-color: var(--surface-canvas);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+}
+
+.text-brand-gradient {
+  background: linear-gradient(135deg, #4255d8 0%, #4f63e7 50%, #7d62eb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #4768e9 0%, #585ee8 52%, #7656e8 100%);
+}
+
+.bg-menu-backdrop {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(142, 160, 250, 0.55), transparent 46%),
+    radial-gradient(circle at 82% 80%, rgba(139, 92, 246, 0.52), transparent 50%),
+    linear-gradient(135deg, #3c50d1 0%, #4f63e7 52%, #6e5be8 100%);
+}
