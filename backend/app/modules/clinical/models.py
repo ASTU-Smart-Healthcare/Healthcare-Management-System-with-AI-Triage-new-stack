@@ -2,7 +2,7 @@ from datetime import datetime
 from enum import StrEnum
 from uuid import UUID
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, String, Text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -144,10 +144,16 @@ class PrescriptionItem(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         nullable=False,
         index=True,
     )
+    drug_id: Mapped[UUID | None] = mapped_column(
+        ForeignKey("drugs.id", ondelete="RESTRICT"),
+        nullable=True,
+        index=True,
+    )
     drug_name: Mapped[str] = mapped_column(String(160), nullable=False)
     dose: Mapped[str] = mapped_column(String(80), nullable=False)
     frequency: Mapped[str] = mapped_column(String(80), nullable=False)
     duration: Mapped[str] = mapped_column(String(80), nullable=False)
+    quantity: Mapped[int | None] = mapped_column(Integer, nullable=True)
     instructions: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     prescription: Mapped[Prescription] = relationship(back_populates="items")
