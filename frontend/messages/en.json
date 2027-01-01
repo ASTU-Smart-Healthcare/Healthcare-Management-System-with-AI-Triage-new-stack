@@ -4,7 +4,7 @@
     "syntheticBanner": "SYNTHETIC DATA ONLY — ACADEMIC CAPSTONE PROTOTYPE",
     "loading": "Loading..."
   },
-feature/patients-registration-page
+
   "patients": {
     "title": "Patient registration",
     "firstName": "First name",
@@ -48,7 +48,7 @@ feature/patients-registration-page
     "thu": "Thursday",
     "fri": "Friday",
     "sat": "Saturday",
-    "sun": "Sunday"
+    "sun": "Sunday",
 
   "triage": {
     "title": "Guided AI-Assisted Triage",
@@ -144,6 +144,6 @@ feature/patients-registration-page
     "visitSaveError": "Failed to save consultation notes.",
     "visitAwaitingLab": "Visit marked as Awaiting Lab.",
     "visitClosedSuccess": "Visit closed and patient queue entry marked Done."
- development
+ 
   }
 }
