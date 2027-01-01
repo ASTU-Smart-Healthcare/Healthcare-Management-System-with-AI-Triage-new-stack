@@ -1,12 +1,26 @@
 """Clinical business interface. Other modules call these functions."""
 
+from datetime import UTC, datetime
 from uuid import UUID
 
-from sqlalchemy import func, select
-from sqlalchemy.orm import Session, joinedload, selectinload
+from fastapi import status
+from sqlalchemy import func, or_, select
+from sqlalchemy.orm import Session, selectinload, with_loader_criteria
 
+from app.core.audit import write_audit_log
 from app.core.exceptions import AppError
-from app.modules.clinical.models import Prescription, Visit, VisitDiagnosis
+from app.core.security import AuthenticatedUser
+from app.core.transition_engine import TransitionEngine, TransitionRule
+from app.modules.clinical.models import Diagnosis, ICD10Code, Prescription, Visit
+from app.modules.clinical.schemas import (
+    DiagnosisCreate,
+    DiagnosisUpdate,
+    ICD10CodeCreate,
+    ICD10CodeUpdate,
+    VisitCreate,
+    VisitUpdate,
+)
+from app.modules.triage import service as triage_service
 
 
 def list_patient_visits(
@@ -22,12 +36,11 @@ def list_patient_visits(
     query = (
         select(Visit)
         .options(
-            joinedload(Visit.department),
-            selectinload(Visit.diagnoses).joinedload(VisitDiagnosis.icd10),
+            selectinload(Visit.diagnoses).joinedload(Diagnosis.catalog_entry),
             selectinload(Visit.prescriptions).selectinload(Prescription.items),
         )
         .where(*conditions)
-        .order_by(Visit.visit_date.desc())
+        .order_by(Visit.started_at.desc())
         .limit(limit)
         .offset(offset)
     )
@@ -39,8 +52,7 @@ def get_patient_visit(db: Session, patient_id: UUID, visit_id: UUID) -> Visit:
     query = (
         select(Visit)
         .options(
-            joinedload(Visit.department),
-            selectinload(Visit.diagnoses).joinedload(VisitDiagnosis.icd10),
+            selectinload(Visit.diagnoses).joinedload(Diagnosis.catalog_entry),
             selectinload(Visit.prescriptions).selectinload(Prescription.items),
         )
         .where(
@@ -53,27 +65,6 @@ def get_patient_visit(db: Session, patient_id: UUID, visit_id: UUID) -> Visit:
     if visit is None:
         raise AppError("NOT_FOUND", "Visit was not found.", 404)
     return visit
-from datetime import UTC, datetime
-from uuid import UUID
-
-from fastapi import status
-from sqlalchemy import or_, select
-from sqlalchemy.orm import Session, selectinload, with_loader_criteria
-
-from app.core.audit import write_audit_log
-from app.core.exceptions import AppError
-from app.core.security import AuthenticatedUser
-from app.core.transition_engine import TransitionEngine, TransitionRule
-from app.modules.clinical.models import Diagnosis, ICD10Code, Visit
-from app.modules.clinical.schemas import (
-    DiagnosisCreate,
-    DiagnosisUpdate,
-    ICD10CodeCreate,
-    ICD10CodeUpdate,
-    VisitCreate,
-    VisitUpdate,
-)
-from app.modules.triage import service as triage_service
 
 VISIT_TRANSITION_ENGINE = TransitionEngine(
     resource_type="clinical_visit",

@@ -86,40 +86,30 @@ def _load_db_user(db: Session, auth_user_id: str) -> AuthenticatedUser | None:
     if not isinstance(db, Session):
         return None
 
-    from app.modules.admin_config.models import Role, RolePermission, User, UserRole
+    from app.modules.admin_config.models import Role, UserRole
 
-    user_row = db.scalar(
-        select(User)
-        .options(
-            selectinload(User.roles)
-            .selectinload(UserRole.role)
-            .selectinload(Role.permissions)
-            .selectinload(RolePermission.permission)
-        )
-        .where(
-            User.auth_user_id == auth_user_id,
-            User.deleted_at.is_(None),
-            User.is_active.is_(True),
+    user_roles = list(
+        db.scalars(
+            select(UserRole)
+            .options(selectinload(UserRole.role).selectinload(Role.permissions))
+            .where(UserRole.user_id == auth_user_id)
         )
     )
-    if user_row is None:
+    if not user_roles:
         return None
 
     roles: list[str] = []
     permissions: set[str] = set()
-    for user_role in user_row.roles:
+    for user_role in user_roles:
         role = user_role.role
-        if role is None or role.deleted_at is not None:
+        if role is None:
             continue
-        roles.append(role.code)
-        for role_perm in role.permissions:
-            if role_perm.permission is not None:
-                permissions.add(role_perm.permission.key)
+        roles.append(role.name)
+        for perm in role.permissions:
+            permissions.add(perm.key)
 
     return AuthenticatedUser(
-        user_id=str(user_row.id),
-        email=user_row.email,
-        full_name=user_row.full_name,
+        user_id=auth_user_id,
         roles=roles,
         permissions=permissions,
     )
