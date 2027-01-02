@@ -48,6 +48,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     titleKey: "patientCare",
     items: [
+      { href: "/portal", labelKey: "portal", icon: <User className="h-[18px] w-[18px]" /> },
       { href: "/register", labelKey: "register", icon: <UserPlus className="h-[18px] w-[18px]" /> },
       {
         href: "/appointments/book",
