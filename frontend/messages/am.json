@@ -11,12 +11,15 @@
     "am": "አማርኛ",
     "om": "Afaan Oromoo"
   },
-  "nav": {
+    "nav": {
     "overview": "አጠቃላይ እይታ",
     "patientCare": "የታካሚ እንክብካቤ",
     "administration": "አስተዳደር",
     "dashboard": "ዳሽቦርድ",
     "register": "ታካሚ ምዝገባ",
+    "bookAppointment": "ቀጠሮ መያዝ",
+    "checkIn": "የመቀበያ ምዝገባ",
+    "queueBoard": "የቀጥታ ተራ ሰሌዳ",
     "triage": "AI ትሪያጅ",
     "vitals": "የነርስ ቫይታልስ",
     "consultation": "የዶክተር ምርመራ",

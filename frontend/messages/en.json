@@ -11,12 +11,15 @@
     "am": "አማርኛ",
     "om": "Afaan Oromoo"
   },
-  "nav": {
+   "nav": {
     "overview": "Overview",
     "patientCare": "Patient Care",
     "administration": "Administration",
     "dashboard": "Dashboard",
     "register": "Register Patient",
+    "bookAppointment": "Book Appointment",
+    "checkIn": "Reception Check-in",
+    "queueBoard": "Live Queue Board",
     "triage": "AI Triage",
     "vitals": "Nurse Vitals",
     "consultation": "Doctor Consultation",
