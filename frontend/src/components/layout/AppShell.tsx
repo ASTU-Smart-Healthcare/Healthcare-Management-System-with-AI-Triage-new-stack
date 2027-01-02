@@ -3,9 +3,12 @@
 import {
   Activity,
   Building2,
+  CalendarCheck,
   CalendarDays,
+  ClipboardCheck,
   HeartPulse,
   LayoutDashboard,
+  ListOrdered,
   LogIn,
   LogOut,
   Menu,
@@ -46,6 +49,21 @@ const NAV_GROUPS: NavGroup[] = [
     titleKey: "patientCare",
     items: [
       { href: "/register", labelKey: "register", icon: <UserPlus className="h-[18px] w-[18px]" /> },
+      {
+        href: "/appointments/book",
+        labelKey: "bookAppointment",
+        icon: <CalendarCheck className="h-[18px] w-[18px]" />,
+      },
+      {
+        href: "/reception/check-in",
+        labelKey: "checkIn",
+        icon: <ClipboardCheck className="h-[18px] w-[18px]" />,
+      },
+      {
+        href: "/queue",
+        labelKey: "queueBoard",
+        icon: <ListOrdered className="h-[18px] w-[18px]" />,
+      },
       { href: "/triage", labelKey: "triage", icon: <Activity className="h-[18px] w-[18px]" /> },
       {
         href: "/nurse/vitals",

@@ -11,12 +11,15 @@
     "am": "አማርኛ",
     "om": "Afaan Oromoo"
   },
-  "nav": {
+   "nav": {
     "overview": "Ibsa Waliigalaa",
     "patientCare": "Kunuunsa Dhukkubsataa",
     "administration": "Bulchiinsa",
     "dashboard": "Daashboordii",
     "register": "Galmee Dhukkubsataa",
+    "bookAppointment": "Beellama Qabsiisuu",
+    "checkIn": "Cheek-in Simannaa",
+    "queueBoard": "Gabatee Tooraa Kallattii",
     "triage": "AI Triage",
     "vitals": "Vaayitaalsii Narsii",
     "consultation": "Qorannoo Doktoraa",
